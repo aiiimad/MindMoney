@@ -1,0 +1,58 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="BackgroundColor">#0B0E14</Color>
+    <Color x:Key="SurfaceColor">#10141E</Color>
+    <Color x:Key="CardColor">#141926</Color>
+    <Color x:Key="ElevatedColor">#1A2030</Color>
+    <Color x:Key="SurfaceAltColor">#1C2333</Color>
+    <Color x:Key="InputColor">#0D1220</Color>
+    <Color x:Key="BorderColor">#252D3F</Color>
+    <Color x:Key="BorderSoftColor">#1C2331</Color>
+    <Color x:Key="TextPrimaryColor">#ECF1F9</Color>
+    <Color x:Key="TextSecondaryColor">#9AA5B8</Color>
+    <Color x:Key="TextMutedColor">#667085</Color>
+    <Color x:Key="PrimaryColor">#00D4A4</Color>
+    <Color x:Key="PrimarySoftColor">#12332C</Color>
+    <Color x:Key="DangerColor">#FF5C7A</Color>
+    <Color x:Key="DangerSoftColor">#351A22</Color>
+    <Color x:Key="WarningColor">#FFB020</Color>
+    <Color x:Key="WarningSoftColor">#332711</Color>
+    <Color x:Key="InfoColor">#6EA8FF</Color>
+    <Color x:Key="InfoSoftColor">#15233D</Color>
+    <Color x:Key="IncomeColor">#2ED3A3</Color>
+    <Color x:Key="ExpenseColor">#FF6B85</Color>
+
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardColor}"/>
+    <SolidColorBrush x:Key="ElevatedBrush" Color="{StaticResource ElevatedColor}"/>
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="{StaticResource SurfaceAltColor}"/>
+    <SolidColorBrush x:Key="InputBrush" Color="{StaticResource InputColor}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="BorderSoftBrush" Color="{StaticResource BorderSoftColor}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+    <SolidColorBrush x:Key="PrimarySoftBrush" Color="{StaticResource PrimarySoftColor}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="{StaticResource DangerSoftColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoftColor}"/>
+    <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
+    <SolidColorBrush x:Key="InfoSoftBrush" Color="{StaticResource InfoSoftColor}"/>
+    <SolidColorBrush x:Key="IncomeBrush" Color="{StaticResource IncomeColor}"/>
+    <SolidColorBrush x:Key="ExpenseBrush" Color="{StaticResource ExpenseColor}"/>
+
+    <LinearGradientBrush x:Key="HeroGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#123A33" Offset="0"/>
+        <GradientStop Color="#111826" Offset="0.65"/>
+        <GradientStop Color="#10141E" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="LogoGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#00E5B0" Offset="0"/>
+        <GradientStop Color="#00A37E" Offset="1"/>
+    </LinearGradientBrush>
+</ResourceDictionary>

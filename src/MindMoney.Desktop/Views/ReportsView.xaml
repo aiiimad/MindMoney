@@ -1,0 +1,505 @@
+<UserControl x:Class="MindMoney.Desktop.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MindMoney.Desktop.Controls">
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <Grid Style="{StaticResource AnimatedPage}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ============================ Period bar ============================ -->
+            <Border Style="{StaticResource CardBorder}" Padding="18,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding PeriodTitle}" Style="{StaticResource H3Text}"
+                                   VerticalAlignment="Center"/>
+                        <Border Style="{StaticResource ChipBorder}" Margin="12,0,0,0">
+                            <TextBlock Text="{Binding RangeLabel}" Style="{StaticResource CaptionText}"/>
+                        </Border>
+                        <Border Style="{StaticResource ChipBorder}" Margin="8,0,0,0">
+                            <TextBlock Text="{Binding PeriodDescription}" Style="{StaticResource CaptionText}"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource SurfaceMutedBrush}" CornerRadius="11" Padding="3" Margin="0,0,14,0">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Style="{StaticResource SegmentedRadio}" Content="Monthly"
+                                             GroupName="ReportPeriod"
+                                             IsChecked="{Binding Period, Converter={StaticResource EnumToBool}, ConverterParameter=Monthly, Mode=OneWay}"
+                                             Command="{Binding ShowMonthlyCommand}"/>
+                                <RadioButton Style="{StaticResource SegmentedRadio}" Content="Annual"
+                                             GroupName="ReportPeriod"
+                                             IsChecked="{Binding Period, Converter={StaticResource EnumToBool}, ConverterParameter=Annual, Mode=OneWay}"
+                                             Command="{Binding ShowAnnualCommand}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Style="{StaticResource IconButton}" Width="32" Height="32"
+                                ToolTip="Previous period" Command="{Binding PreviousCommand}">
+                            <Path Data="{StaticResource IconChevronLeft}" Width="11" Height="11" Stretch="Uniform"
+                                  Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.7"/>
+                        </Button>
+                        <Button Style="{StaticResource IconButton}" Width="32" Height="32" Margin="2,0,0,0"
+                                ToolTip="Next period" IsEnabled="{Binding CanGoNext}"
+                                Command="{Binding NextCommand}">
+                            <Path Data="{StaticResource IconChevronRight}" Width="11" Height="11" Stretch="Uniform"
+                                  Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.7"/>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                        <Button Style="{StaticResource SecondaryButton}" Height="34" Padding="12,0"
+                                Margin="0,0,8,0" Command="{Binding ExportCsvCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconDownload}" Width="13" Height="13" Stretch="Uniform"
+                                      Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.5"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="CSV" Margin="6,0,0,0" FontSize="11.5"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource PrimaryButton}" Height="34" Padding="12,0"
+                                Command="{Binding ExportHtmlCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconDownload}" Width="13" Height="13" Stretch="Uniform"
+                                      Stroke="{DynamicResource TextOnAccentBrush}" StrokeThickness="1.5"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="Export report" Margin="6,0,0,0" FontSize="11.5"
+                                           Foreground="{DynamicResource TextOnAccentBrush}"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ============================ KPIs ============================ -->
+            <Grid Grid.Row="1" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="INCOME" Style="{StaticResource EyebrowText}"/>
+                        <TextBlock Text="{Binding IncomeText}" Style="{StaticResource MetricText}"
+                                   Foreground="{DynamicResource PositiveBrush}" Margin="0,7,0,0"/>
+                        <TextBlock Text="{Binding IncomeChangeText}" Style="{StaticResource CaptionText}" Margin="0,4,0,0"/>
+                        <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0">
+                            <Run Text="Previous "/><Run Text="{Binding PreviousIncomeText}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="EXPENSES" Style="{StaticResource EyebrowText}"/>
+                        <TextBlock Text="{Binding ExpenseText}" Style="{StaticResource MetricText}"
+                                   Foreground="{DynamicResource NegativeBrush}" Margin="0,7,0,0"/>
+                        <TextBlock Text="{Binding ExpenseChangeText}" Style="{StaticResource CaptionText}" Margin="0,4,0,0"/>
+                        <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0">
+                            <Run Text="Previous "/><Run Text="{Binding PreviousExpenseText}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="NET" Style="{StaticResource EyebrowText}"/>
+                        <TextBlock Text="{Binding NetText}" Style="{StaticResource MetricText}" Margin="0,7,0,0"/>
+                        <TextBlock Text="{Binding TransactionCountText}" Style="{StaticResource CaptionText}" Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding MonthCountText}" Style="{StaticResource CaptionText}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3" Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="SAVINGS RATE" Style="{StaticResource EyebrowText}"/>
+                        <TextBlock Text="{Binding SavingsRateText}" Style="{StaticResource MetricText}" Margin="0,7,0,0"/>
+                        <TextBlock Text="{Binding TopCategoryText}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ============================ Trend + donut ============================ -->
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.8*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="Cash flow trend" Style="{StaticResource H3Text}"/>
+                                <TextBlock Text="{Binding ComparisonLabel}" Style="{StaticResource CaptionText}"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,12,0">
+                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource ChartIncomeBrush}"
+                                             VerticalAlignment="Center"/>
+                                    <TextBlock Text="Income" Style="{StaticResource CaptionText}" Margin="6,0,0,0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource ChartExpenseBrush}"
+                                             VerticalAlignment="Center"/>
+                                    <TextBlock Text="Expenses" Style="{StaticResource CaptionText}" Margin="6,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                        <controls:TrendChart Grid.Row="1" Points="{Binding Trend}" Height="254" Margin="0,12,0,0"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Spending mix" Style="{StaticResource H3Text}"/>
+                            <TextBlock Text="{Binding TopCategoryText}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <Grid Grid.Row="1" Margin="0,10,0,0" MinHeight="200">
+                            <controls:DonutChart Slices="{Binding CategorySlices}"
+                                                 Thickness="18"
+                                                 Width="180" Height="180"
+                                                 HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                 TrackBrush="{DynamicResource SurfaceMutedBrush}"/>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="TOP" Style="{StaticResource EyebrowText}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding CategorySlices[0].PercentText}" Style="{StaticResource CaptionText}"
+                                           HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ============================ Categories ============================ -->
+            <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="0,14,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Categories" Style="{StaticResource H3Text}"/>
+                            <TextBlock Text="Exact amounts, share of spend, and movement against the comparison period."
+                                       Style="{StaticResource CaptionText}" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding TransactionCountText}" Style="{StaticResource CaptionText}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="0,14,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="110"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="CATEGORY" Style="{StaticResource EyebrowText}"/>
+                        <TextBlock Grid.Column="1" Text="AMOUNT" Style="{StaticResource EyebrowText}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="2" Text="SHARE" Style="{StaticResource EyebrowText}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="3" Text="CHANGE" Style="{StaticResource EyebrowText}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Border Grid.Row="1" Style="{StaticResource SoftDivider}" VerticalAlignment="Bottom"/>
+
+                    <ItemsControl Grid.Row="2" ItemsSource="{Binding CategoryLines}" Margin="0,4,0,0"
+                                  Visibility="{Binding HasCategories, Converter={StaticResource BoolToVisibility}}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Height="38">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="110"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource SecondaryText}" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis">
+                                        <Run Text="{Binding Icon}"/><Run Text="  "/><Run Text="{Binding Name}"/>
+                                    </TextBlock>
+                                    <TextBlock Grid.Column="1" Text="{Binding AmountText}" Style="{StaticResource SecondaryText}"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding ShareText}" Style="{StaticResource CaptionText}"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding ChangeText}" HorizontalAlignment="Right"
+                                               VerticalAlignment="Center" FontSize="11.5">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsUp}" Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource NegativeBrush}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsNew}" Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <StackPanel Grid.Row="2" Margin="0,20,0,10"
+                                Visibility="{Binding HasCategories, Converter={StaticResource BoolToVisibility}, ConverterParameter=invert}">
+                        <TextBlock Text="No categorised spending in this period." Style="{StaticResource SecondaryText}"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Reports become richer as you record transactions."
+                                   Style="{StaticResource CaptionText}" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ============================ Health + insights ============================ -->
+            <Grid Grid.Row="4" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="1.35*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <TextBlock Text="Financial health" Style="{StaticResource H3Text}"/>
+                            <Border Style="{StaticResource SoftBadge}" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding HealthLabel}" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AccentBrush}"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="1" Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Width="104" Height="104">
+                                <controls:ProgressRing Value="{Binding HealthPercent}" StrokeThickness="9"
+                                                       TrackBrush="{DynamicResource SurfaceMutedBrush}"
+                                                       ProgressBrush="{DynamicResource AccentBrush}"/>
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding HealthScore}" Style="{StaticResource MetricSmallText}"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="of 100" Style="{StaticResource CaptionText}" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Grid.Column="1" Text="{Binding HealthSummary}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="Wrap" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                        </Grid>
+
+                        <ItemsControl Grid.Row="2" ItemsSource="{Binding HealthComponents}" Margin="0,14,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,8" ToolTip="{Binding Explanation}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="88"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="42"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Label}" Style="{StaticResource CaptionText}"
+                                                   VerticalAlignment="Center"/>
+                                        <controls:MeterBar Grid.Column="1" Value="{Binding Percent}" Height="6"
+                                                           Margin="0,0,8,0" VerticalAlignment="Center"
+                                                           TrackBrush="{DynamicResource SurfaceMutedBrush}"
+                                                           FillBrush="{DynamicResource AccentBrush}"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding ScoreText}" Style="{StaticResource CaptionText}"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="What the numbers say" Style="{StaticResource H3Text}"/>
+                            <TextBlock Text="Rule-based observations from this period"
+                                       Style="{StaticResource CaptionText}" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <ItemsControl Grid.Row="1" ItemsSource="{Binding Insights}" Margin="0,10,0,0"
+                                      Visibility="{Binding HasInsights, Converter={StaticResource BoolToVisibility}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="26" Height="26" CornerRadius="9"
+                                                Background="{Binding Accent, Converter={StaticResource HexToBrush}}"
+                                                VerticalAlignment="Top">
+                                            <TextBlock Text="{Binding Icon}" Foreground="White" FontWeight="Bold"
+                                                       FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource H3Text}" FontSize="12.5"/>
+                                            <TextBlock Text="{Binding Message}" Style="{StaticResource CaptionText}"
+                                                       TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Grid.Row="1" Text="Add more history to unlock richer observations."
+                                   Style="{StaticResource CaptionText}" Margin="0,14,0,0"
+                                   Visibility="{Binding HasInsights, Converter={StaticResource BoolToVisibility}, ConverterParameter=invert}"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ============================ Forecast ============================ -->
+            <Border Grid.Row="5" Style="{StaticResource CardBorder}" Margin="0,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.1*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconSpark}" Width="15" Height="15" Stretch="Uniform"
+                                  Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.5"
+                                  VerticalAlignment="Center"/>
+                            <TextBlock Text="Forecast" Style="{StaticResource H3Text}" Margin="8,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding ForecastNote}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" Margin="0,5,20,0"/>
+                        <TextBlock Text="{Binding ForecastConfidenceText}" Style="{StaticResource CaptionText}"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Expected income" Style="{StaticResource EyebrowText}"/>
+                        <TextBlock Text="{Binding ForecastIncomeText}" Style="{StaticResource MetricSmallText}"
+                                   Foreground="{DynamicResource PositiveBrush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                        <TextBlock Text="Expected expenses" Style="{StaticResource EyebrowText}"/>
+                        <TextBlock Text="{Binding ForecastExpenseText}" Style="{StaticResource MetricSmallText}"
+                                   Foreground="{DynamicResource NegativeBrush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                        <TextBlock Text="Projected cash" Style="{StaticResource EyebrowText}"/>
+                        <TextBlock Text="{Binding ForecastProjectedText}" Style="{StaticResource MetricSmallText}"
+                                   Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding ForecastShortfallText}" Style="{StaticResource CaptionText}"
+                                   Foreground="{DynamicResource WarningBrush}" Margin="0,3,0,0"
+                                   Visibility="{Binding HasShortfall, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ============================ Goals + contributions ============================ -->
+            <Grid Grid.Row="6" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Savings goals" Style="{StaticResource H3Text}"/>
+                        <TextBlock Text="Snapshot at the end of this report period"
+                                   Style="{StaticResource CaptionText}" Margin="0,3,0,12"/>
+                        <ItemsControl ItemsSource="{Binding Goals}"
+                                      Visibility="{Binding HasGoals, Converter={StaticResource BoolToVisibility}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid>
+                                            <TextBlock Style="{StaticResource SecondaryText}"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}">
+                                                <Run Text="{Binding Icon}"/><Run Text="  "/><Run Text="{Binding Name}"/>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding SavedText}" HorizontalAlignment="Right"
+                                                       Style="{StaticResource CaptionText}"/>
+                                        </Grid>
+                                        <controls:MeterBar Grid.Row="1" Value="{Binding Percent}" Height="6" Margin="0,5,0,0"
+                                                           TrackBrush="{DynamicResource SurfaceMutedBrush}"
+                                                           FillBrush="{Binding Color, Converter={StaticResource HexToBrush}}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="No savings goals yet." Style="{StaticResource CaptionText}"
+                                   Visibility="{Binding HasGoals, Converter={StaticResource BoolToVisibility}, ConverterParameter=invert}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Contributions in period" Style="{StaticResource H3Text}"/>
+                        <TextBlock Text="Every amount added to a goal during this window"
+                                   Style="{StaticResource CaptionText}" Margin="0,3,0,12"/>
+                        <ItemsControl ItemsSource="{Binding Contributions}"
+                                      Visibility="{Binding HasContributions, Converter={StaticResource BoolToVisibility}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Height="36">
+                                        <TextBlock Style="{StaticResource SecondaryText}" VerticalAlignment="Center">
+                                            <Run Text="{Binding GoalName}"/><Run Text="  ·  "/><Run Text="{Binding DateText}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding AmountText}" HorizontalAlignment="Right"
+                                                   Style="{StaticResource SecondaryText}"
+                                                   Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="No contributions were recorded in this period."
+                                   Style="{StaticResource CaptionText}"
+                                   Visibility="{Binding HasContributions, Converter={StaticResource BoolToVisibility}, ConverterParameter=invert}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

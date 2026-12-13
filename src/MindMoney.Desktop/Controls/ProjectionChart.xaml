@@ -1,0 +1,15 @@
+<UserControl x:Class="MindMoney.Desktop.Controls.ProjectionChart"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="Transparent">
+    <Grid>
+        <lvc:CartesianChart x:Name="Chart" Background="Transparent"/>
+        <TextBlock x:Name="EmptyText"
+                   Text="Run a simulation to see the projection"
+                   Style="{StaticResource CaptionText}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Visibility="Collapsed"/>
+    </Grid>
+</UserControl>

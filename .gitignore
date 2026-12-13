@@ -1,0 +1,30 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+*.log
+mindmoney_crash.log
+
+# Test output
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# OS
+Thumbs.db
+.DS_Store
