@@ -1,0 +1,87 @@
+﻿<UserControl x:Class="MindMoney.AnalyseView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <StackPanel>
+  <Border CornerRadius="22" Margin="4,2,6,10">
+   <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.7">
+     <GradientStop Color="#103C35" Offset="0"/>
+     <GradientStop Color="#07684F" Offset=".68"/>
+     <GradientStop Color="#108D68" Offset="1"/>
+    </LinearGradientBrush>
+   </Border.Background>
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="1.8*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <StackPanel Margin="25,15,0,17" VerticalAlignment="Center">
+     <TextBlock Text="Disponible aujourd’hui" FontSize="15" Foreground="#CBF7E4" FontWeight="Medium"/>
+     <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Height="51">
+      <TextBlock x:Name="Disponible" Foreground="White" FontSize="38" FontWeight="SemiBold"/>
+     </Viewbox>
+     <UniformGrid Columns="2" Margin="0,10,0,0">
+      <StackPanel Margin="0,0,8,0">
+       <TextBlock Text="Solde cumulé" Foreground="#BEE8DA" FontSize="13"/>
+       <TextBlock x:Name="Total" Foreground="White" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      </StackPanel>
+      <StackPanel>
+       <TextBlock Text="Épargne réservée" Foreground="#BEE8DA" FontSize="13"/>
+       <TextBlock x:Name="Reserve" Foreground="White" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      </StackPanel>
+     </UniformGrid>
+    </StackPanel>
+    <!-- Illustration vectorielle, indépendante des données financières. -->
+    <Viewbox Grid.Column="1" MaxHeight="164" Margin="0,0,10,0" IsHitTestVisible="False">
+     <Canvas Width="320" Height="166">
+      <Ellipse Width="250" Height="124" Canvas.Left="30" Canvas.Top="21" Stroke="#42E2FFCF" StrokeThickness="1" RenderTransformOrigin=".5,.5">
+       <Ellipse.RenderTransform><RotateTransform Angle="-14"/></Ellipse.RenderTransform>
+      </Ellipse>
+      <Ellipse Canvas.Left="52" Canvas.Top="138" Width="210" Height="16" Fill="#32112E25"/>
+      <Path Fill="#65CFA0" Data="M224,127 Q214,69 275,47 Q277,95 224,127 M222,135 Q247,91 293,96 Q276,129 222,135"/>
+      <Path Stroke="#18705A" StrokeThickness="2" Data="M224,124 L264,67 M225,133 L278,105"/>
+      <Path Fill="#A7EDB7" Data="M86,126 Q33,125 27,76 Q67,77 86,126"/>
+      <Path Stroke="#18705A" StrokeThickness="2" Data="M41,88 L83,124"/>
+      <Border Width="145" Height="82" CornerRadius="15" Background="#083831" Canvas.Left="86" Canvas.Top="54"/>
+      <Canvas Canvas.Left="86" Canvas.Top="48">
+       <Canvas.RenderTransform><RotateTransform Angle="-19"/></Canvas.RenderTransform>
+       <Rectangle Width="112" Height="66" RadiusX="10" RadiusY="10" Fill="#C4B7FF"/>
+       <Rectangle Width="112" Height="12" Canvas.Top="13" Fill="#7665BF"/>
+      </Canvas>
+      <Canvas Canvas.Left="134" Canvas.Top="18">
+       <Canvas.RenderTransform><RotateTransform Angle="12"/></Canvas.RenderTransform>
+       <Rectangle Width="105" Height="66" RadiusX="10" RadiusY="10" Fill="#DFFF91"/>
+       <Rectangle Width="20" Height="14" Canvas.Top="12" Canvas.Left="12" RadiusX="3" RadiusY="3" Fill="#709D4F"/>
+       <Path Stroke="#77A64B" StrokeThickness="4" Data="M13,40 H49 M55,40 H67"/>
+       <Ellipse Width="17" Height="17" Canvas.Left="72" Canvas.Top="10" Fill="#86B85A"/>
+       <Ellipse Width="17" Height="17" Canvas.Left="81" Canvas.Top="10" Fill="#C0E36A"/>
+      </Canvas>
+      <Border Width="150" Height="83" CornerRadius="15" Background="#123D38" Canvas.Left="85" Canvas.Top="64"/>
+      <Border Width="150" Height="81" CornerRadius="15" Canvas.Left="83" Canvas.Top="60" BorderBrush="#ADFFE1" BorderThickness="1">
+       <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint=".7,1"><GradientStop Color="#7AF0B8"/><GradientStop Color="#28B791" Offset="1"/></LinearGradientBrush></Border.Background>
+       <Border Margin="8" CornerRadius="11" BorderThickness="1" BorderBrush="#77F1C8"/>
+      </Border>
+      <Border Canvas.Left="190" Canvas.Top="86" Width="51" Height="31" CornerRadius="15,6,6,15" Background="#114B40">
+       <Ellipse Width="11" Height="11" Fill="#E3FE9A" Margin="9,0,0,0" HorizontalAlignment="Left"/>
+      </Border>
+      <Ellipse Canvas.Left="53" Canvas.Top="108" Width="43" Height="43" Fill="#CC8938"/>
+      <Ellipse Canvas.Left="50" Canvas.Top="105" Width="43" Height="43" Fill="#FFDA74" Stroke="#FFEFAD" StrokeThickness="3"/>
+      <TextBlock Canvas.Left="59" Canvas.Top="116" Text="DH" Foreground="#9A6011" FontSize="15" FontWeight="Bold"/>
+      <Ellipse Canvas.Left="249" Canvas.Top="22" Width="26" Height="26" Fill="#FFC95F" Stroke="#FFEA95" StrokeThickness="3"/>
+      <Path Fill="#E6FFA1" Data="M58,22 L61,32 L71,35 L61,38 L58,48 L55,38 L45,35 L55,32 Z M276,120 L279,128 L287,131 L279,134 L276,142 L273,134 L265,131 L273,128 Z"/>
+     </Canvas>
+    </Viewbox>
+   </Grid>
+  </Border>
+  <DockPanel Margin="5,2,6,5">
+   <WrapPanel DockPanel.Dock="Right" x:Name="Periode" VerticalAlignment="Center">
+    <ComboBox x:Name="Mois" AutomationProperties.Name="Mois" Width="136" Margin="4,0" VerticalAlignment="Center"/>
+    <ComboBox x:Name="Annee" AutomationProperties.Name="Année" Width="92" Margin="4,0,0,0" VerticalAlignment="Center"/>
+   </WrapPanel>
+   <TextBlock Text="Bilan mensuel" FontWeight="SemiBold" FontSize="19" VerticalAlignment="Center" Foreground="#173B34"/>
+  </DockPanel>
+  <UniformGrid Columns="3" x:Name="Chiffres"/>
+  <Grid x:Name="Graphiques">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <StackPanel x:Name="Evolution"/>
+   <StackPanel x:Name="Parts" Grid.Column="1"/>
+  </Grid>
+  <StackPanel x:Name="Plafond"/>
+  <StackPanel x:Name="Rapport"/>
+ </StackPanel>
+</UserControl>

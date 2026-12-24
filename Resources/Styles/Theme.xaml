@@ -1,0 +1,169 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Style TargetType="Border" x:Key="Carte">
+  <Setter Property="Background" Value="White"/>
+  <Setter Property="CornerRadius" Value="18"/>
+  <Setter Property="Margin" Value="4,4,6,8"/>
+  <Setter Property="BorderBrush" Value="#E0EBE6"/>
+  <Setter Property="BorderThickness" Value="1"/>
+  <Setter Property="Padding" Value="16,13"/>
+ </Style>
+ <Style TargetType="Button">
+  <Setter Property="Background" Value="#087F5B"/>
+  <Setter Property="Foreground" Value="White"/>
+  <Setter Property="Margin" Value="4,6"/>
+  <Setter Property="Padding" Value="16,9"/>
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="FontWeight" Value="SemiBold"/>
+  <Setter Property="Template">
+   <Setter.Value>
+    <ControlTemplate TargetType="Button">
+     <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="8">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.84"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.68"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.52"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value>
+  </Setter>
+ </Style>
+ <Style TargetType="ListBoxItem" x:Key="Navigation">
+  <Setter Property="Padding" Value="14,9"/>
+  <Setter Property="Margin" Value="1,2"/>
+  <Setter Property="Foreground" Value="#C4DCD3"/>
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Background" Value="Transparent"/>
+  <Setter Property="Template">
+   <Setter.Value>
+    <ControlTemplate TargetType="ListBoxItem">
+     <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="9">
+      <ContentPresenter/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#265E4E"/></Trigger>
+      <Trigger Property="IsSelected" Value="True">
+       <Setter Property="Background" Value="#D3FA87"/>
+       <Setter Property="Foreground" Value="#123C30"/>
+       <Setter Property="FontWeight" Value="SemiBold"/>
+      </Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value>
+  </Setter>
+ </Style>
+ <Style TargetType="Label">
+  <Setter Property="Foreground" Value="#415E51"/>
+  <Setter Property="FontWeight" Value="SemiBold"/>
+  <Setter Property="FontSize" Value="13"/>
+  <Setter Property="Padding" Value="1,3,0,6"/>
+ </Style>
+ <Style TargetType="TextBox">
+  <Setter Property="MinHeight" Value="35"/>
+  <Setter Property="VerticalContentAlignment" Value="Center"/>
+  <Setter Property="Background" Value="#F9FBFA"/>
+  <Setter Property="Foreground" Value="#22342E"/>
+  <Setter Property="BorderBrush" Value="#D2E1DB"/>
+  <Setter Property="Padding" Value="8,4"/>
+  <Setter Property="Template">
+   <Setter.Value>
+    <ControlTemplate TargetType="TextBox">
+     <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="9" Background="{TemplateBinding Background}">
+      <ScrollViewer x:Name="PART_ContentHost"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#087F5B"/><Setter Property="Background" Value="White"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value>
+  </Setter>
+ </Style>
+ <Style TargetType="ComboBox">
+  <Setter Property="MinHeight" Value="35"/>
+  <Setter Property="VerticalContentAlignment" Value="Center"/>
+  <Setter Property="Background" Value="#F9FBFA"/>
+  <Setter Property="Foreground" Value="#22342E"/>
+  <Setter Property="BorderBrush" Value="#D2E1DB"/>
+  <Setter Property="Padding" Value="8,4"/>
+  <Style.Triggers>
+   <!-- Conserver le modèle natif pour les types de projet saisis librement. -->
+   <Trigger Property="IsEditable" Value="False">
+    <Setter Property="Template">
+     <Setter.Value>
+      <ControlTemplate TargetType="ComboBox">
+       <Grid>
+        <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+         <ToggleButton.Template>
+          <ControlTemplate TargetType="ToggleButton">
+           <Border CornerRadius="9" BorderThickness="1" BorderBrush="#D2E1DB" Background="White">
+            <Path Stroke="#386458" StrokeThickness="1.5" Data="M0 0 L4 4 L8 0" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,12,0"/>
+           </Border>
+           <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".75"/></Trigger>
+           </ControlTemplate.Triggers>
+          </ControlTemplate>
+         </ToggleButton.Template>
+        </ToggleButton>
+        <TextBlock IsHitTestVisible="False" VerticalAlignment="Center" Text="{TemplateBinding Text}" TextTrimming="CharacterEllipsis" Margin="10,0,27,0"/>
+        <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+         <Border Background="White" BorderBrush="#CCDED7" BorderThickness="1" CornerRadius="9" Padding="4" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="265">
+          <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+         </Border>
+        </Popup>
+       </Grid>
+      </ControlTemplate>
+     </Setter.Value>
+    </Setter>
+   </Trigger>
+  </Style.Triggers>
+ </Style>
+ <Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="9,6"/></Style>
+ <Style TargetType="DatePicker">
+  <Setter Property="MinHeight" Value="35"/>
+  <Setter Property="VerticalContentAlignment" Value="Center"/>
+  <Setter Property="Background" Value="#F9FBFA"/>
+  <Setter Property="Foreground" Value="#22342E"/>
+  <Setter Property="BorderBrush" Value="#D2E1DB"/>
+  <Setter Property="Padding" Value="1"/>
+ </Style>
+ <Style TargetType="DataGrid">
+  <Setter Property="Background" Value="White"/>
+  <Setter Property="AlternatingRowBackground" Value="#F5F9F7"/>
+  <Setter Property="RowHeight" Value="44"/>
+  <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+  <Setter Property="HorizontalGridLinesBrush" Value="#EDF2EF"/>
+  <Setter Property="HeadersVisibility" Value="Column"/>
+  <Setter Property="BorderBrush" Value="#DCEAE2"/>
+  <Setter Property="BorderThickness" Value="1"/>
+  <Setter Property="Margin" Value="4,4,6,8"/>
+  <Setter Property="CanUserAddRows" Value="False"/>
+  <Setter Property="CanUserDeleteRows" Value="False"/>
+  <Setter Property="MinColumnWidth" Value="108"/>
+  <Setter Property="ColumnWidth" Value="Auto"/>
+  <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+ </Style>
+ <Style TargetType="DataGridColumnHeader">
+  <Setter Property="Background" Value="#E7F1ED"/>
+  <Setter Property="Padding" Value="11,10"/>
+  <Setter Property="FontWeight" Value="SemiBold"/>
+  <Setter Property="Foreground" Value="#174B3C"/>
+  <Setter Property="BorderThickness" Value="0"/>
+ </Style>
+ <Style TargetType="DataGridCell">
+  <Setter Property="BorderThickness" Value="0"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell">
+    <Border Background="{TemplateBinding Background}" Padding="11,0"><ContentPresenter VerticalAlignment="Center"/></Border>
+  </ControlTemplate></Setter.Value></Setter>
+  <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#C6EADA"/><Setter Property="Foreground" Value="#174B3C"/></Trigger></Style.Triggers>
+ </Style>
+ <Style TargetType="ProgressBar">
+  <Setter Property="Height" Value="9"/><Setter Property="Margin" Value="4,6"/>
+  <Setter Property="Background" Value="#E5EEE9"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ProgressBar">
+   <Grid><Border x:Name="PART_Track" CornerRadius="5" Background="{TemplateBinding Background}"/>
+    <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="5" Background="{TemplateBinding Foreground}"/>
+   </Grid>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+</ResourceDictionary>

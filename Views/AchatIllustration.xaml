@@ -1,0 +1,30 @@
+﻿<UserControl x:Class="MindMoney.AchatIllustration" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Border Background="#E0F3EA" CornerRadius="20" Margin="4,9,6,4" Padding="23,9">
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <StackPanel VerticalAlignment="Center" Margin="0,14,10,14">
+    <TextBlock Foreground="#0F483B" FontWeight="SemiBold" FontSize="21" TextWrapping="Wrap" Text="Quel sera l’impact de cet achat ?"/>
+    <TextBlock Margin="0,8,0,0" Foreground="#365D52" FontSize="15" TextWrapping="Wrap" Text="Simulez le prix pour voir ce qu’il restera sur votre compte et dans vos budgets. Aucune dépense ne sera enregistrée."/>
+    <TextBlock Margin="0,10,0,0" Foreground="#076449" FontWeight="SemiBold" TextWrapping="Wrap" Text="Besoin de temps ? La Wishlist vous propose 48 h de réflexion."/>
+   </StackPanel>
+   <Viewbox Grid.Column="1" MaxHeight="175">
+    <Canvas Width="250" Height="172">
+     <Ellipse Canvas.Left="27" Canvas.Top="140" Width="195" Height="15" Fill="#C1E7D7"/>
+     <Ellipse Width="146" Height="146" Canvas.Left="45" Canvas.Top="5" Fill="#C8EDD8"/>
+     <Path Data="M60,69 V43 A26,26 0 0 1 112,43 V69" Stroke="#168969" StrokeThickness="7"/>
+     <Path Fill="#0D614D" Data="M47,49 H146 L159,144 H33 Z"/>
+     <Path Fill="#20A37E" Data="M47,49 H128 L141,144 H33 Z"/>
+     <Path Data="M62,65 V76 A25,25 0 0 0 112,76 V65" Stroke="#E0FFAB" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+     <Canvas Canvas.Left="159" Canvas.Top="34">
+      <Canvas.RenderTransform><RotateTransform Angle="13"/></Canvas.RenderTransform>
+      <Path Data="M0,0 H59 V94 L50,86 L40,94 L30,86 L20,94 L10,86 L0,94 Z" Fill="White"/>
+      <Path Stroke="#76BDA3" StrokeThickness="4" Data="M10,14 H31 M10,25 H48 M10,36 H48 M10,47 H24 M10,64 H48"/>
+     </Canvas>
+     <Ellipse Canvas.Left="103" Canvas.Top="91" Width="61" Height="61" Fill="#FFD16B" Stroke="#FFF2BA" StrokeThickness="5"/>
+     <TextBlock Canvas.Left="118" Canvas.Top="107" Text="DH" Foreground="#986016" FontSize="21" FontWeight="Bold"/>
+     <Path Fill="#8D73CA" Data="M21,45 L24,56 L35,59 L24,62 L21,73 L18,62 L7,59 L18,56 Z M207,111 L210,122 L221,125 L210,128 L207,139 L204,128 L193,125 L204,122 Z"/>
+    </Canvas>
+   </Viewbox>
+  </Grid>
+ </Border>
+</UserControl>

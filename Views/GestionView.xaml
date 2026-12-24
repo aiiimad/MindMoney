@@ -1,0 +1,24 @@
+﻿<UserControl x:Class="MindMoney.GestionView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <StackPanel>
+  <Border Style="{DynamicResource Carte}">
+   <StackPanel>
+    <TextBlock x:Name="Titre" FontSize="18" FontWeight="SemiBold"/>
+    <WrapPanel x:Name="Champs"/>
+    <WrapPanel x:Name="Actions"/>
+   </StackPanel>
+  </Border>
+  <WrapPanel x:Name="Filtres" Margin="0,4"/>
+  <TextBlock x:Name="Compteur" Margin="6,8" Foreground="#536B60">
+   <TextBlock.Text>
+    <MultiBinding StringFormat="{}{0} ligne(s) sur {1}   •   Sélectionnez une ligne pour la consulter">
+     <Binding ElementName="Table" Path="Items.Count"/>
+     <Binding ElementName="Table" Path="ItemsSource.Count"/>
+    </MultiBinding>
+   </TextBlock.Text>
+  </TextBlock>
+  <DataGrid x:Name="Table" SelectionChanged="Selection" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" MaxHeight="370" MinHeight="94"/>
+  <TextBlock x:Name="Vide" Text="Aucun résultat. Ajoutez une entrée ou vérifiez les filtres." Margin="10" Foreground="#536B60"/>
+  <StackPanel x:Name="Suite"/>
+ </StackPanel>
+</UserControl>
+
